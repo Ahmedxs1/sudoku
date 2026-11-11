@@ -1,0 +1,21 @@
+
+# CMake
+build/
+build_t/
+cmake-build-*/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.out
+
+# CMake compilation database
+compile_commands.json
+
+# Backups
+*.bak
+
+# Editor
+.vscode/
+.idea/

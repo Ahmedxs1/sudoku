@@ -1,0 +1,39 @@
+#include "raylib.h"
+
+int main(void)
+{
+    // 1. Initialization
+    const int screenWidth = 800;
+    const int screenHeight = 450;
+
+    InitWindow(screenWidth, screenHeight, "raylib - basic movement example");
+
+    Vector2 ballPosition = { (float)screenWidth / 2, (float)screenHeight / 2 };
+    float ballSpeed = 5.0f;
+
+    SetTargetFPS(60); // Run at 60 frames-per-second
+
+    // 2. Main game loop
+    while (!WindowShouldClose()) // Loop until ESC is pressed or window is closed
+    {
+        // Update
+        if (IsKeyDown(KEY_RIGHT)) ballPosition.x += ballSpeed;
+        if (IsKeyDown(KEY_LEFT))  ballPosition.x -= ballSpeed;
+        if (IsKeyDown(KEY_UP))    ballPosition.y -= ballSpeed;
+        if (IsKeyDown(KEY_DOWN))  ballPosition.y += ballSpeed;
+
+        // Draw
+        BeginDrawing();
+
+            ClearBackground(RAYWHITE);
+            DrawText("Move the ball with the arrow keys!", 10, 10, 20, DARKGRAY);
+            DrawCircleV(ballPosition, 30, MAROON);
+
+        EndDrawing();
+    }
+
+    // 3. De-Initialization
+    CloseWindow(); // Close window and unload OpenGL context
+
+    return 0;
+}
