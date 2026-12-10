@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "game.h"
+#include "render.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,7 +9,7 @@
 #define SCREEN_HEIGHT 960
 #define FPS 60
 #define WINDOW_LABEL "Sudoku Game"
-#define MIN_WINDOW_SIZE 550
+#define MIN_WINDOW_SIZE 750
 
 int main() 
 {
@@ -19,10 +20,14 @@ int main()
     SetTargetFPS(FPS); 
 
 
-    Game* g = malloc(sizeof(Game));
-    init_game(g);
-    
+    Game *g = init_game();
 
+
+     Renderer *r = init_renderer();
+        
+     
+
+    // debug hint
     for (int i = 0; i < NINE; ++i) {
         for (int j = 0; j < NINE; ++j) {
             printf("%d ", g->board[i][j]);
@@ -37,6 +42,7 @@ int main()
         }
         printf("\n");
     }
+    //
 
 
     while (!WindowShouldClose()) 
@@ -49,13 +55,14 @@ int main()
 
         BeginDrawing();
             ClearBackground(BLACK);   
-            draw_game(g);
+            render_game(r, g);
         EndDrawing();
     }
 
-    CloseWindow();
-    free_game(g);
-     
 
+    free_game(g);
+    free_renderer(r); 
+
+    CloseWindow();
     return 0;
 }

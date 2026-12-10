@@ -4,6 +4,7 @@
 #define GAME_H  
 
 #define NINE 9
+#define INITIAL_SCORE 5
 
 #define GET_CELL_REC(i, j) \
      ((Rectangle) { \
@@ -20,13 +21,14 @@ typedef struct {
 
     int** board;
     int** solved_board;
-    bool** highlighted_cells;
+    Vector2 current_active_cell;
+
     bool endofgame;
     bool has_won;
+    int score;
 
     Rectangle exit_rec;
 
-    Texture2D bg_image;
 
     int margin;
     int cell_size;
@@ -35,12 +37,12 @@ typedef struct {
 } Game;
 
 
-void init_game(Game* g);
+void foo();
+
+
+Game *init_game();
 void free_game(Game* g);
-void draw_game(Game* g);
 void update_game(Game* g);
-void clear_all_highlighted_cells(Game* g);
-Vector2 get_highlighted_cell_pos(Game* g);
-// void prompt_to_surrender(Game* g);
+void handle_player_number_input(Game *g);
 
 #endif 
