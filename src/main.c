@@ -25,24 +25,28 @@ int main()
 
      Renderer *r = init_renderer();
         
-     
+     debug_print_board(g->board, "Initial Game");    
+     debug_print_board(g->solved_board, "Solution");    
 
-    // debug hint
-    for (int i = 0; i < NINE; ++i) {
-        for (int j = 0; j < NINE; ++j) {
-            printf("%d ", g->board[i][j]);
-        }
-        printf("\n");
-    }
-    printf("\n");
-    printf("\n");
-    for (int i = 0; i < NINE; ++i) {
-        for (int j = 0; j < NINE; ++j) {
-            printf("%d ", g->solved_board[i][j]);
-        }
-        printf("\n");
-    }
-    //
+    // // debug hint
+    // for (int i = 0; i < NINE; ++i) {
+    //     for (int j = 0; j < NINE; ++j) {
+    //         printf("%d ", g->board[i][j]);
+    //         if (i+1 % 3 == 0){
+    //             printf("|");
+    //         }
+    //     }
+    //     printf("\n");
+    // }
+    // printf("\n");
+    // printf("\n");
+    // for (int i = 0; i < NINE; ++i) {
+    //     for (int j = 0; j < NINE; ++j) {
+    //         printf("%d ", g->solved_board[i][j]);
+    //     }
+    //     printf("\n");
+    // }
+    // //
 
 
     while (!WindowShouldClose()) 
